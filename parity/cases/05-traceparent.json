@@ -1,0 +1,116 @@
+[
+  {
+    "name": "traceparent-sampled",
+    "tags": [
+      "traceparent"
+    ],
+    "description": "Sampled parent: the SERVER span continues the incoming trace.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "traceparent",
+          "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+        ]
+      ],
+      "body": "{\"numberOfItems\":2}"
+    }
+  },
+  {
+    "name": "traceparent-unsampled",
+    "tags": [
+      "traceparent"
+    ],
+    "description": "Unsampled parent with the default parentbased sampler: no spans exported.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "traceparent",
+          "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-00"
+        ]
+      ],
+      "body": "{\"numberOfItems\":2}"
+    }
+  },
+  {
+    "name": "traceparent-invalid",
+    "tags": [
+      "traceparent"
+    ],
+    "description": "Malformed traceparent is ignored: new root trace.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "traceparent",
+          "00-zzzz-b7ad6b7169203331-01"
+        ]
+      ],
+      "body": "{\"numberOfItems\":2}"
+    }
+  },
+  {
+    "name": "traceparent-tracestate-baggage",
+    "tags": [
+      "traceparent"
+    ],
+    "description": "tracestate and baggage alongside.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "traceparent",
+          "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+        ],
+        [
+          "tracestate",
+          "vendor=abc"
+        ],
+        [
+          "baggage",
+          "user=alice"
+        ]
+      ],
+      "body": "{\"numberOfItems\":2}"
+    }
+  },
+  {
+    "name": "traceparent-on-404",
+    "tags": [
+      "traceparent",
+      "unknown-path"
+    ],
+    "description": "Incoming context on an unmatched route.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "traceparent",
+          "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+        ]
+      ]
+    }
+  }
+]

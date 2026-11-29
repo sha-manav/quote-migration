@@ -1,0 +1,182 @@
+[
+  {
+    "name": "valid-1",
+    "tags": [
+      "valid"
+    ],
+    "description": "One item: 8.99.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":1}"
+    }
+  },
+  {
+    "name": "valid-3",
+    "tags": [
+      "valid"
+    ],
+    "description": "The demo's canonical request.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "valid-7",
+    "tags": [
+      "valid"
+    ],
+    "description": "8.99*7 = 62.93 after round(); float noise must not leak.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":7}"
+    }
+  },
+  {
+    "name": "valid-10",
+    "tags": [
+      "valid"
+    ],
+    "description": "89.9: json_encode drops the trailing zero.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":10}"
+    }
+  },
+  {
+    "name": "valid-100",
+    "tags": [
+      "valid"
+    ],
+    "description": "899.0: json_encode prints a whole float without a fraction.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":100}"
+    }
+  },
+  {
+    "name": "valid-extra-fields",
+    "tags": [
+      "valid"
+    ],
+    "description": "Unknown fields are ignored.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":2,\"currency\":\"USD\",\"items\":[1,2]}"
+    }
+  },
+  {
+    "name": "valid-pretty-json",
+    "tags": [
+      "valid"
+    ],
+    "description": "Whitespace and newlines inside the JSON body.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\n  \"numberOfItems\" : 4\n}\n"
+    }
+  },
+  {
+    "name": "valid-duplicate-key",
+    "tags": [
+      "valid"
+    ],
+    "description": "Duplicate key: json_decode keeps the last value.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":1,\"numberOfItems\":5}"
+    }
+  },
+  {
+    "name": "valid-query-string",
+    "tags": [
+      "valid"
+    ],
+    "description": "A query string does not change routing.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote?currency=USD",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":2}"
+    }
+  },
+  {
+    "name": "valid-unicode-key-neighbour",
+    "tags": [
+      "valid"
+    ],
+    "description": "Escaped unicode in another key.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"n\\u00famero\":1,\"numberOfItems\":6}"
+    }
+  }
+]

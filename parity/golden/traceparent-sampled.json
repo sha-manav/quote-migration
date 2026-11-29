@@ -1,0 +1,265 @@
+{
+  "case": "traceparent-sampled",
+  "tags": [
+    "traceparent"
+  ],
+  "recorded_from": "php",
+  "file": "parity/cases/05-traceparent.json",
+  "description": "Sampled parent: the SERVER span continues the incoming trace.",
+  "request": {
+    "method": "POST",
+    "path": "/getquote",
+    "headers": [
+      [
+        "Content-Type",
+        "application/json"
+      ],
+      [
+        "traceparent",
+        "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+      ]
+    ],
+    "body": "{\"numberOfItems\":2}"
+  },
+  "observation": {
+    "http": {
+      "status": 200,
+      "headers": [
+        [
+          "connection",
+          "close"
+        ],
+        [
+          "content-length",
+          "5"
+        ],
+        [
+          "content-type",
+          "application/json"
+        ],
+        [
+          "date",
+          "<valid HTTP-date>"
+        ],
+        [
+          "server",
+          "ReactPHP/1"
+        ]
+      ],
+      "body": {
+        "encoding": "utf-8",
+        "data": "17.98"
+      }
+    },
+    "stdout": [
+      "[<timestamp>] \"POST /getquote HTTP/1.1\" 200 5 "
+    ],
+    "telemetry": {
+      "spans": [
+        {
+          "name": "POST /getquote",
+          "kind": "SPAN_KIND_SERVER",
+          "scope": "io.opentelemetry.contrib.php.slim",
+          "service.name": "quote",
+          "status": {
+            "code": "STATUS_CODE_UNSET",
+            "message": ""
+          },
+          "attributes": {
+            "code.file.path": [
+              "string",
+              "/var/www/vendor/slim/slim/Slim/App.php"
+            ],
+            "code.function.name": [
+              "string",
+              "Slim\\App::handle"
+            ],
+            "code.line.number": [
+              "int",
+              207
+            ],
+            "http.request.body.size": [
+              "string",
+              "19"
+            ],
+            "http.request.method": [
+              "string",
+              "POST"
+            ],
+            "http.response.body.size": [
+              "string",
+              ""
+            ],
+            "http.response.status_code": [
+              "int",
+              200
+            ],
+            "http.route": [
+              "string",
+              "/getquote"
+            ],
+            "network.protocol.version": [
+              "string",
+              "1.1"
+            ],
+            "server.address": [
+              "string",
+              "quote"
+            ],
+            "server.port": [
+              "int",
+              8090
+            ],
+            "url.full": [
+              "string",
+              "http://quote:8090/getquote"
+            ],
+            "url.path": [
+              "string",
+              "/getquote"
+            ],
+            "url.scheme": [
+              "string",
+              "http"
+            ],
+            "user_agent.original": [
+              "string",
+              ""
+            ]
+          },
+          "events": [],
+          "links": 0,
+          "children": [
+            {
+              "name": "{closure}",
+              "kind": "SPAN_KIND_INTERNAL",
+              "scope": "io.opentelemetry.contrib.php.slim",
+              "service.name": "quote",
+              "status": {
+                "code": "STATUS_CODE_UNSET",
+                "message": ""
+              },
+              "attributes": {
+                "code.file.path": [
+                  "string",
+                  "/var/www/vendor/php-di/slim-bridge/src/ControllerInvoker.php"
+                ],
+                "code.function.name": [
+                  "string",
+                  "DI\\Bridge\\Slim\\ControllerInvoker::__invoke"
+                ],
+                "code.line.number": [
+                  "int",
+                  29
+                ]
+              },
+              "events": [
+                {
+                  "name": "Received get quote request, processing it",
+                  "attributes": {}
+                },
+                {
+                  "name": "Quote processed, response sent back",
+                  "attributes": {
+                    "demo.shipping.quote.cost.total": [
+                      "double",
+                      17.98
+                    ]
+                  }
+                }
+              ],
+              "links": 0,
+              "children": [
+                {
+                  "name": "calculate-quote",
+                  "kind": "SPAN_KIND_INTERNAL",
+                  "scope": "manual-instrumentation",
+                  "service.name": "quote",
+                  "status": {
+                    "code": "STATUS_CODE_UNSET",
+                    "message": ""
+                  },
+                  "attributes": {
+                    "demo.shipping.quote.cost.total": [
+                      "double",
+                      17.98
+                    ],
+                    "demo.shipping.quote.items_count": [
+                      "int",
+                      2
+                    ]
+                  },
+                  "events": [
+                    {
+                      "name": "Calculating quote",
+                      "attributes": {}
+                    },
+                    {
+                      "name": "Quote calculated, returning its value",
+                      "attributes": {}
+                    }
+                  ],
+                  "links": 0,
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "parent": "incoming traceparent",
+          "trace": "incoming traceparent"
+        }
+      ],
+      "logs": [
+        {
+          "scope": "slim-app",
+          "service.name": "quote",
+          "severity_number": "SEVERITY_NUMBER_INFO",
+          "severity_text": "INFO",
+          "body": [
+            "string",
+            "Calculated quote"
+          ],
+          "attributes": {
+            "context": [
+              "kvlist",
+              {
+                "total": [
+                  "double",
+                  17.98
+                ]
+              }
+            ],
+            "context.total": [
+              "double",
+              17.98
+            ]
+          },
+          "event_name": "",
+          "span": "{closure}"
+        }
+      ],
+      "metrics": [
+        {
+          "attributes": {
+            "number_of_items": [
+              "int",
+              2
+            ]
+          },
+          "description": "number of quotes calculated",
+          "monotonic": true,
+          "name": "quotes",
+          "scope": "quotes",
+          "service.name": "quote",
+          "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+          "type": "sum",
+          "unit": "quotes",
+          "delta": [
+            "int",
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

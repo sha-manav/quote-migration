@@ -1,0 +1,3 @@
+opentelemetry-proto==1.45.2
+protobuf==7.36.2
+pytest==9.2.0

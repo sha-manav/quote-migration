@@ -1,0 +1,112 @@
+{
+  "case": "traceparent-unsampled",
+  "tags": [
+    "traceparent"
+  ],
+  "recorded_from": "php",
+  "file": "parity/cases/05-traceparent.json",
+  "description": "Unsampled parent with the default parentbased sampler: no spans exported.",
+  "request": {
+    "method": "POST",
+    "path": "/getquote",
+    "headers": [
+      [
+        "Content-Type",
+        "application/json"
+      ],
+      [
+        "traceparent",
+        "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-00"
+      ]
+    ],
+    "body": "{\"numberOfItems\":2}"
+  },
+  "observation": {
+    "http": {
+      "status": 200,
+      "headers": [
+        [
+          "connection",
+          "close"
+        ],
+        [
+          "content-length",
+          "5"
+        ],
+        [
+          "content-type",
+          "application/json"
+        ],
+        [
+          "date",
+          "<valid HTTP-date>"
+        ],
+        [
+          "server",
+          "ReactPHP/1"
+        ]
+      ],
+      "body": {
+        "encoding": "utf-8",
+        "data": "17.98"
+      }
+    },
+    "stdout": [
+      "[<timestamp>] \"POST /getquote HTTP/1.1\" 200 5 "
+    ],
+    "telemetry": {
+      "spans": [],
+      "logs": [
+        {
+          "scope": "slim-app",
+          "service.name": "quote",
+          "severity_number": "SEVERITY_NUMBER_INFO",
+          "severity_text": "INFO",
+          "body": [
+            "string",
+            "Calculated quote"
+          ],
+          "attributes": {
+            "context": [
+              "kvlist",
+              {
+                "total": [
+                  "double",
+                  17.98
+                ]
+              }
+            ],
+            "context.total": [
+              "double",
+              17.98
+            ]
+          },
+          "event_name": "",
+          "span": "<span not exported in this case>"
+        }
+      ],
+      "metrics": [
+        {
+          "attributes": {
+            "number_of_items": [
+              "int",
+              2
+            ]
+          },
+          "description": "number of quotes calculated",
+          "monotonic": true,
+          "name": "quotes",
+          "scope": "quotes",
+          "service.name": "quote",
+          "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+          "type": "sum",
+          "unit": "quotes",
+          "delta": [
+            "int",
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

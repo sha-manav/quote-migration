@@ -1,0 +1,495 @@
+[
+  {
+    "name": "method-get",
+    "tags": [
+      "wrong-method"
+    ],
+    "description": "GET on the route: 405 with Allow: POST.",
+    "request": {
+      "method": "GET",
+      "path": "/getquote",
+      "headers": []
+    }
+  },
+  {
+    "name": "method-put",
+    "tags": [
+      "wrong-method"
+    ],
+    "description": "PUT with a JSON body.",
+    "request": {
+      "method": "PUT",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "method-delete",
+    "tags": [
+      "wrong-method"
+    ],
+    "description": "DELETE.",
+    "request": {
+      "method": "DELETE",
+      "path": "/getquote",
+      "headers": []
+    }
+  },
+  {
+    "name": "method-patch",
+    "tags": [
+      "wrong-method"
+    ],
+    "description": "PATCH with a body.",
+    "request": {
+      "method": "PATCH",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "method-head",
+    "tags": [
+      "wrong-method"
+    ],
+    "description": "HEAD: 405, Allow: POST, no body.",
+    "request": {
+      "method": "HEAD",
+      "path": "/getquote",
+      "headers": []
+    }
+  },
+  {
+    "name": "method-options",
+    "tags": [
+      "wrong-method"
+    ],
+    "description": "OPTIONS: Slim answers 200 with the 405 error page and Allow: POST.",
+    "request": {
+      "method": "OPTIONS",
+      "path": "/getquote",
+      "headers": [],
+      "error_page": true
+    }
+  },
+  {
+    "name": "method-lowercase-post",
+    "tags": [
+      "wrong-method"
+    ],
+    "description": "Lower-case method token.",
+    "request": {
+      "method": "post",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "path-root-get",
+    "tags": [
+      "unknown-path"
+    ],
+    "description": "GET /: 404.",
+    "request": {
+      "method": "GET",
+      "path": "/",
+      "headers": []
+    }
+  },
+  {
+    "name": "path-root-post",
+    "tags": [
+      "unknown-path"
+    ],
+    "description": "POST / with a valid body.",
+    "request": {
+      "method": "POST",
+      "path": "/",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "path-trailing-slash",
+    "tags": [
+      "unknown-path"
+    ],
+    "description": "Trailing slash is a different route.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote/",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "path-uppercase",
+    "tags": [
+      "unknown-path"
+    ],
+    "description": "Routes are case-sensitive.",
+    "request": {
+      "method": "POST",
+      "path": "/GETQUOTE",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "path-nested",
+    "tags": [
+      "unknown-path"
+    ],
+    "description": "Extra path segment.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote/extra",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "path-double-slash",
+    "tags": [
+      "unknown-path"
+    ],
+    "description": "Leading double slash.",
+    "request": {
+      "method": "POST",
+      "path": "//getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "path-head-unknown",
+    "tags": [
+      "unknown-path"
+    ],
+    "description": "HEAD on an unknown path.",
+    "request": {
+      "method": "HEAD",
+      "path": "/nope",
+      "headers": []
+    }
+  },
+  {
+    "name": "accept-json-404",
+    "tags": [
+      "accept-negotiation",
+      "unknown-path"
+    ],
+    "description": "404 rendered as JSON.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "Accept",
+          "application/json"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-xml-404",
+    "tags": [
+      "accept-negotiation",
+      "unknown-path"
+    ],
+    "description": "404 rendered as XML.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "Accept",
+          "application/xml"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-text-xml-404",
+    "tags": [
+      "accept-negotiation",
+      "unknown-path"
+    ],
+    "description": "text/xml.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "Accept",
+          "text/xml"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-plain-404",
+    "tags": [
+      "accept-negotiation",
+      "unknown-path"
+    ],
+    "description": "404 rendered as plain text.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "Accept",
+          "text/plain"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-html-404",
+    "tags": [
+      "accept-negotiation",
+      "unknown-path"
+    ],
+    "description": "Explicit HTML.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "Accept",
+          "text/html"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-wildcard-404",
+    "tags": [
+      "accept-negotiation",
+      "unknown-path"
+    ],
+    "description": "Wildcard falls back to HTML.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "Accept",
+          "*/*"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-browser-404",
+    "tags": [
+      "accept-negotiation",
+      "unknown-path"
+    ],
+    "description": "Browser Accept header: first match wins.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "Accept",
+          "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-quality-404",
+    "tags": [
+      "accept-negotiation",
+      "unknown-path"
+    ],
+    "description": "Quality values: Slim ignores q and takes the first known type.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "Accept",
+          "text/plain;q=0.1, application/json"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-plus-json-404",
+    "tags": [
+      "accept-negotiation",
+      "unknown-path"
+    ],
+    "description": "+json suffix.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "Accept",
+          "application/vnd.api+json"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-unknown-404",
+    "tags": [
+      "accept-negotiation",
+      "unknown-path"
+    ],
+    "description": "Unknown type falls back to HTML.",
+    "request": {
+      "method": "GET",
+      "path": "/nope",
+      "headers": [
+        [
+          "Accept",
+          "image/png"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-json-405",
+    "tags": [
+      "accept-negotiation",
+      "wrong-method"
+    ],
+    "description": "405 rendered as JSON.",
+    "request": {
+      "method": "GET",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Accept",
+          "application/json"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-xml-405",
+    "tags": [
+      "accept-negotiation",
+      "wrong-method"
+    ],
+    "description": "405 rendered as XML.",
+    "request": {
+      "method": "DELETE",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Accept",
+          "application/xml"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-plain-405",
+    "tags": [
+      "accept-negotiation",
+      "wrong-method"
+    ],
+    "description": "405 rendered as plain text.",
+    "request": {
+      "method": "PUT",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Accept",
+          "text/plain"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "accept-json-options",
+    "tags": [
+      "accept-negotiation",
+      "wrong-method"
+    ],
+    "description": "OPTIONS with Accept JSON.",
+    "request": {
+      "method": "OPTIONS",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Accept",
+          "application/json"
+        ]
+      ],
+      "error_page": true
+    }
+  },
+  {
+    "name": "accept-json-success",
+    "tags": [
+      "accept-negotiation",
+      "valid"
+    ],
+    "description": "Accept does not change a successful response.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Accept",
+          "text/html"
+        ]
+      ],
+      "body": "{\"numberOfItems\":2}"
+    }
+  }
+]
