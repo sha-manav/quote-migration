@@ -17,7 +17,7 @@ SRC_DIR="$REPO_ROOT/php"
 APP_DIR="${QUOTE_PHP_APP_DIR:-/var/www}"
 CACHE_DIR="${QUOTE_PARITY_CACHE:-/var/cache/quote-parity}"
 OTEL_EXT_VERSION="1.5.0"
-EXT_DIR="$CACHE_DIR/ext-opentelemetry-$OTEL_EXT_VERSION"
+EXT_DIR="$CACHE_DIR/ext-opentelemetry-$OTEL_EXT_VERSION-php$(php-config --phpapi)"
 EXT_SO="$EXT_DIR/opentelemetry.so"
 
 # Extensions of the official php:8.5-cli image plus pcntl (built in here) and

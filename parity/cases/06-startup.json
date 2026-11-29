@@ -36,7 +36,8 @@
   {
     "name": "startup-ipv6-true",
     "tags": [
-      "env-startup"
+      "env-startup",
+      "env-bound-ipv6"
     ],
     "description": "IPV6_ENABLED=true: prints the override line and binds [::] (fails where IPv6 is unavailable, as in this sandbox).",
     "startup": {

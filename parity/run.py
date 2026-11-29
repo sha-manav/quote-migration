@@ -21,6 +21,7 @@ import base64
 import glob
 import http.client
 import json
+import math
 import os
 import re
 import shlex
@@ -163,6 +164,9 @@ def base_env(receiver_endpoint, args):
         "OTEL_BLRP_SCHEDULE_DELAY": str(args.flush_ms),
         "OTEL_METRIC_EXPORT_INTERVAL": str(args.metric_interval_ms),
     })
+    # the stub receivers are on 127.0.0.1; never route them through a proxy
+    for k in ("NO_PROXY", "no_proxy"):
+        env[k] = ",".join(x for x in (env.get(k), "127.0.0.1", "localhost") if x)
     return env
 
 
@@ -612,7 +616,7 @@ def diff(a, b, path="", out=None):
                 out.append({"path": sub, "a": a[i], "b": "<missing>"})
             else:
                 diff(a[i], b[i], sub, out)
-    elif type(a) is not type(b) or a != b:
+    elif type(a) is not type(b) or a != b or (isinstance(a, float) and math.copysign(1, a) != math.copysign(1, b)):
         out.append({"path": path, "a": a, "b": b})
     return out
 
@@ -679,15 +683,24 @@ def settle(sides, args):
 
 
 def parallel(fn, n):
-    out = [None] * n
+    """Run fn(0..n-1) in threads; re-raise the first exception after all joined."""
+    out, errors = [None] * n, [None] * n
 
     def run(i):
-        out[i] = fn(i)
+        try:
+            out[i] = fn(i)
+        except BaseException as exc:  # noqa: BLE001 - re-raised below
+            errors[i] = exc
     threads = [threading.Thread(target=run, args=(i,)) for i in range(n)]
     for t in threads:
         t.start()
     for t in threads:
         t.join()
+    for exc in errors:
+        if exc is not None:
+            if isinstance(exc, HarnessError):
+                raise exc
+            raise HarnessError("%s: %s" % (type(exc).__name__, exc))
     return out
 
 
@@ -724,11 +737,20 @@ def run_http_cases(services, cases, args, log):
         side.stdout_pos = len(lines)
         start_obs.append({"stdout": normalize_stdout(lines, side.svc.port)})
     results.append(("service-start", ["service"], start_obs))
+    request_errors = []
     for case in cases:
         for side in sides:
             side.begin()
         resps = parallel(lambda i: send_request(sides[i].svc.port, case, args.request_timeout), len(sides))
         settle(sides, args)
+        for i, side in enumerate(sides):
+            if side.svc.proc.poll() is not None:
+                raise HarnessError("%s (%s) died during case %s with exit code %s. stderr tail:\n%s"
+                                   % (side.svc.label, side.svc.spec, case["name"], side.svc.proc.returncode,
+                                      side.svc.stderr_tail()))
+            if "error" in resps[i]:
+                request_errors.append("%s (%s) gave no HTTP response in case %s: %s"
+                                      % (side.svc.label, side.svc.spec, case["name"], resps[i]["error"]))
         obs = [side.collect(case, resps[i]) for i, side in enumerate(sides)]
         results.append((case["name"], case["tags"], obs))
         log("  ran %s" % case["name"])
@@ -742,7 +764,7 @@ def run_http_cases(services, cases, args, log):
     results.append(("service-stop", ["service"], stop_obs))
     receiver_errors = ["%s: %s" % (s.label, e) for s in services for e in s.receiver.errors]
     totals = [metric_final(side.metrics.snapshot()) for side in sides]
-    return results, totals, receiver_errors
+    return results, totals, request_errors + receiver_errors
 
 
 def run_startup_case(label, spec, case, args):
@@ -755,6 +777,8 @@ def run_startup_case(label, spec, case, args):
             time.sleep(args.quiet_ms / 1000)
         code = svc.stop()
         time.sleep(0.2)
+        if svc.receiver.errors:
+            raise HarnessError("%s: OTLP receiver errors in %s: %s" % (label, case["name"], svc.receiver.errors))
         return {"exit_code": code, "stdout": normalize_stdout(svc.stdout_since(0), svc.port)}
     finally:
         svc.close()
@@ -866,6 +890,16 @@ def diff_run(args, cases, log):
     return finish(args, report)
 
 
+def ipv6_available():
+    try:
+        s = socket.socket(socket.AF_INET6, socket.SOCK_STREAM)
+        s.bind(("::", 0))
+        s.close()
+        return True
+    except OSError:
+        return False
+
+
 def golden_path(name):
     return os.path.join(GOLDEN_DIR, name + ".json")
 
@@ -906,8 +940,12 @@ def check_golden(args, cases, log):
     results, totals, errors = execute(args, [("a", spec)], cases, log)
     if is_full_corpus(args):
         results.append(("metrics-final", ["service"], [{"metrics": totals[0]}]))
-    pairs = []
+    pairs, skipped = [], []
     for name, tags, obs in results:
+        if "env-bound-ipv6" in tags and ipv6_available():
+            # golden was recorded on a host without IPv6 (bind of [::] fails there)
+            skipped.append(name)
+            continue
         path = golden_path(name)
         if not os.path.exists(path):
             errors.append("no golden file %s (run --record-golden php)" % os.path.relpath(path, REPO))
@@ -918,7 +956,10 @@ def check_golden(args, cases, log):
     report_cases, total = compare_results(pairs)
     errors += missing_checks(required_checks(results, totals[0]), spec)
     report = {"a": "golden", "b": spec, "mode": "check-golden", "ok": total == 0 and not errors,
-              "difference_count": total, "errors": errors, "cases": report_cases}
+              "difference_count": total, "errors": errors, "skipped_env_bound": skipped,
+              "cases": report_cases}
+    if skipped:
+        print("skipped (golden is environment-bound, this host has IPv6): " + ", ".join(skipped))
     return finish(args, report)
 
 

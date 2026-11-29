@@ -1,7 +1,8 @@
 {
   "case": "startup-ipv6-true",
   "tags": [
-    "env-startup"
+    "env-startup",
+    "env-bound-ipv6"
   ],
   "recorded_from": "php",
   "file": "parity/cases/06-startup.json",

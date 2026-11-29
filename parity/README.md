@@ -43,7 +43,7 @@ Exit codes:
 |---|---|
 | 0 | Zero differences. |
 | 1 | At least one difference. Each one is printed and written to the report. |
-| 2 | Harness or service error. This covers a service that does not start, a broken OTLP export, and side A (or the service under `--check-golden`) producing no SERVER span, no `calculate-quote` span, no `Calculated quote` log or no `quotes` metric. A run with exit code 2 is never a pass. |
+| 2 | Harness or service error. This covers a service that does not start, a broken OTLP export, and side A (or the service under `--check-golden`) producing no SERVER span, no `calculate-quote` span, no `Calculated quote` log or no `quotes` metric. A run with exit code 2 is never a pass. A service that dies during the run, or gives no HTTP response to a case, also gives exit 2. The required checks run over the whole selected corpus, so a subset without any successful quote case, such as `--tags env-startup`, always exits 2. |
 
 The report (`--report`) is JSON with these fields:
 
@@ -166,7 +166,7 @@ Per script:
      `code.file.path` attributes match production byte for byte.
   2. Runs `composer install --ignore-platform-reqs` from the pinned `composer.lock`.
   3. Builds ext-opentelemetry 1.5.0 with `phpize`. It takes the PECL tarball, or the same tag from GitHub when PECL
-     is unreachable, as it is in this sandbox. The build is cached in `${QUOTE_PARITY_CACHE:-/var/cache/quote-parity}`.
+     is unreachable, as it was when this harness was built. The build is cached in `${QUOTE_PARITY_CACHE:-/var/cache/quote-parity}`, keyed by the extension version and the PHP API version. The script needs php, phpize, make, a C compiler, composer, curl and flock.
   4. Runs `php -n` with the official image's extension set plus opentelemetry, so PHP's built-in ini defaults apply as
      in the production image: `display_errors` goes to stdout and `zend.exception_ignore_args=0`. It refuses to start
      if the extension does not load.
@@ -246,11 +246,11 @@ These are the cases where PHP 8.5 (production) may differ from the 8.3 oracle (D
 Other known limits:
 
 - The production image also loads ext-protobuf and runs as www-data. Neither changes the compared output.
-- The IPv6 startup case records this sandbox's lack of IPv6.
+- `startup-ipv6-true` records how PHP behaves on the host where the golden files were recorded, which has no IPv6. That case is tagged `env-bound-ipv6`, and `--check-golden` skips it, and lists it as skipped, on a host where `[::]` can be bound. `--a`/`--b` runs always compare it, because both sides run on the same host.
 
 ## Test results
 
-The evidence for every command in the task's DONE list is in `/mnt/session/outputs/`.
+Every command in the task's DONE list was run on this branch. Logs and reports are attached to the PR as evidence.
 
 - `python3 -m pytest -q parity/tests`: 29 passed. The tests cover:
   - one test for each one-difference mutation: status, header, body byte, stdout line, span name, span kind,
