@@ -1,0 +1,84 @@
+[
+  {
+    "name": "startup-default",
+    "tags": [
+      "env-startup"
+    ],
+    "description": "QUOTE_PORT set, IPV6_ENABLED unset: binds 0.0.0.0.",
+    "startup": {
+      "env": {}
+    }
+  },
+  {
+    "name": "startup-quote-port-unset",
+    "tags": [
+      "env-startup"
+    ],
+    "description": "QUOTE_PORT unset: address \"0.0.0.0:\" is invalid and PHP dies with an uncaught exception (exit 255).",
+    "startup": {
+      "env": {
+        "QUOTE_PORT": null
+      }
+    }
+  },
+  {
+    "name": "startup-quote-port-empty",
+    "tags": [
+      "env-startup"
+    ],
+    "description": "QUOTE_PORT set but empty.",
+    "startup": {
+      "env": {
+        "QUOTE_PORT": ""
+      }
+    }
+  },
+  {
+    "name": "startup-ipv6-true",
+    "tags": [
+      "env-startup"
+    ],
+    "description": "IPV6_ENABLED=true: prints the override line and binds [::] (fails where IPv6 is unavailable, as in this sandbox).",
+    "startup": {
+      "env": {
+        "IPV6_ENABLED": "true"
+      }
+    }
+  },
+  {
+    "name": "startup-ipv6-upper",
+    "tags": [
+      "env-startup"
+    ],
+    "description": "IPV6_ENABLED=TRUE: PHP compares with == \"true\", so this stays on 0.0.0.0.",
+    "startup": {
+      "env": {
+        "IPV6_ENABLED": "TRUE"
+      }
+    }
+  },
+  {
+    "name": "startup-ipv6-false",
+    "tags": [
+      "env-startup"
+    ],
+    "description": "IPV6_ENABLED=false.",
+    "startup": {
+      "env": {
+        "IPV6_ENABLED": "false"
+      }
+    }
+  },
+  {
+    "name": "startup-ipv6-one",
+    "tags": [
+      "env-startup"
+    ],
+    "description": "IPV6_ENABLED=1 is not \"true\".",
+    "startup": {
+      "env": {
+        "IPV6_ENABLED": "1"
+      }
+    }
+  }
+]

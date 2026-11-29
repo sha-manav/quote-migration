@@ -1,0 +1,20 @@
+{
+  "case": "startup-ipv6-false",
+  "tags": [
+    "env-startup"
+  ],
+  "recorded_from": "php",
+  "file": "parity/cases/06-startup.json",
+  "description": "IPV6_ENABLED=false.",
+  "startup": {
+    "env": {
+      "IPV6_ENABLED": "false"
+    }
+  },
+  "observation": {
+    "exit_code": 0,
+    "stdout": [
+      "Listening on: 0.0.0.0:{PORT}"
+    ]
+  }
+}

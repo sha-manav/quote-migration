@@ -1,0 +1,18 @@
+{
+  "case": "startup-default",
+  "tags": [
+    "env-startup"
+  ],
+  "recorded_from": "php",
+  "file": "parity/cases/06-startup.json",
+  "description": "QUOTE_PORT set, IPV6_ENABLED unset: binds 0.0.0.0.",
+  "startup": {
+    "env": {}
+  },
+  "observation": {
+    "exit_code": 0,
+    "stdout": [
+      "Listening on: 0.0.0.0:{PORT}"
+    ]
+  }
+}

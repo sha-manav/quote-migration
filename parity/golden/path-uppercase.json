@@ -1,0 +1,113 @@
+{
+  "case": "path-uppercase",
+  "tags": [
+    "unknown-path"
+  ],
+  "recorded_from": "php",
+  "file": "parity/cases/04-routing.json",
+  "description": "Routes are case-sensitive.",
+  "request": {
+    "method": "POST",
+    "path": "/GETQUOTE",
+    "headers": [
+      [
+        "Content-Type",
+        "application/json"
+      ]
+    ],
+    "body": "{\"numberOfItems\":3}"
+  },
+  "observation": {
+    "http": {
+      "status": 404,
+      "headers": [
+        [
+          "content-type",
+          "text/html"
+        ]
+      ],
+      "body": "<not compared (D8)>"
+    },
+    "stdout": [
+      "[<timestamp>] \"POST /GETQUOTE HTTP/1.1\" 404 <size> "
+    ],
+    "telemetry": {
+      "spans": [
+        {
+          "name": "POST",
+          "kind": "SPAN_KIND_SERVER",
+          "scope": "io.opentelemetry.contrib.php.slim",
+          "service.name": "quote",
+          "status": {
+            "code": "STATUS_CODE_ERROR",
+            "message": ""
+          },
+          "attributes": {
+            "code.file.path": [
+              "string",
+              "/var/www/vendor/slim/slim/Slim/App.php"
+            ],
+            "code.function.name": [
+              "string",
+              "Slim\\App::handle"
+            ],
+            "code.line.number": [
+              "int",
+              207
+            ],
+            "http.request.body.size": [
+              "string",
+              "19"
+            ],
+            "http.request.method": [
+              "string",
+              "POST"
+            ],
+            "http.response.body.size": [
+              "string",
+              ""
+            ],
+            "http.response.status_code": [
+              "int",
+              404
+            ],
+            "network.protocol.version": [
+              "string",
+              "1.1"
+            ],
+            "server.address": [
+              "string",
+              "quote"
+            ],
+            "server.port": [
+              "int",
+              8090
+            ],
+            "url.full": [
+              "string",
+              "http://quote:8090/GETQUOTE"
+            ],
+            "url.path": [
+              "string",
+              "/GETQUOTE"
+            ],
+            "url.scheme": [
+              "string",
+              "http"
+            ],
+            "user_agent.original": [
+              "string",
+              ""
+            ]
+          },
+          "events": [],
+          "links": 0,
+          "children": [],
+          "parent": "none"
+        }
+      ],
+      "logs": [],
+      "metrics": []
+    }
+  }
+}

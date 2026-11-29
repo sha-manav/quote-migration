@@ -1,0 +1,721 @@
+[
+  {
+    "name": "zero-int",
+    "tags": [
+      "zero"
+    ],
+    "description": "0 items: total 0.0, json_encode prints 0.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":0}"
+    }
+  },
+  {
+    "name": "zero-string",
+    "tags": [
+      "zero",
+      "string-numeric"
+    ],
+    "description": "String \"0\".",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"0\"}"
+    }
+  },
+  {
+    "name": "zero-float",
+    "tags": [
+      "zero",
+      "float-input"
+    ],
+    "description": "Float 0.0.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":0.0}"
+    }
+  },
+  {
+    "name": "zero-negative-float",
+    "tags": [
+      "zero",
+      "float-input",
+      "php85-risk"
+    ],
+    "description": "intval(-0.4) is 0; 8.99*0 = 0.0 (sign of zero in round/json_encode).",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":-0.4}"
+    }
+  },
+  {
+    "name": "negative-1",
+    "tags": [
+      "negative"
+    ],
+    "description": "Negative count is not rejected: -8.99.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":-1}"
+    }
+  },
+  {
+    "name": "negative-5",
+    "tags": [
+      "negative"
+    ],
+    "description": "-44.95.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":-5}"
+    }
+  },
+  {
+    "name": "negative-string",
+    "tags": [
+      "negative",
+      "string-numeric"
+    ],
+    "description": "String \"-3\".",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"-3\"}"
+    }
+  },
+  {
+    "name": "string-3",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Numeric string.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"3\"}"
+    }
+  },
+  {
+    "name": "string-3abc",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Leading-numeric string: intval gives 3.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"3abc\"}"
+    }
+  },
+  {
+    "name": "string-abc",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Non-numeric string: intval gives 0, no exception.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"abc\"}"
+    }
+  },
+  {
+    "name": "string-1e3",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Exponent string: intval(\"1e3\") is 1000.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"1e3\"}"
+    }
+  },
+  {
+    "name": "string-leading-space",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Leading whitespace is allowed by intval.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\" 3\"}"
+    }
+  },
+  {
+    "name": "string-trailing-space",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Trailing whitespace.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"3 \"}"
+    }
+  },
+  {
+    "name": "string-hex",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Hex string is not parsed: 0.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"0x1A\"}"
+    }
+  },
+  {
+    "name": "string-leading-zero",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Leading zero is decimal: 12.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"012\"}"
+    }
+  },
+  {
+    "name": "string-plus",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Explicit plus sign.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"+5\"}"
+    }
+  },
+  {
+    "name": "string-empty",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Empty string: 0.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"\"}"
+    }
+  },
+  {
+    "name": "string-decimal",
+    "tags": [
+      "string-numeric"
+    ],
+    "description": "Decimal string truncates to 2.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"2.9\"}"
+    }
+  },
+  {
+    "name": "float-2.5",
+    "tags": [
+      "float-input"
+    ],
+    "description": "Float truncates toward zero: 2.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":2.5}"
+    }
+  },
+  {
+    "name": "float-2.9999",
+    "tags": [
+      "float-input"
+    ],
+    "description": "Float truncates: 2.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":2.9999}"
+    }
+  },
+  {
+    "name": "float-negative-2.5",
+    "tags": [
+      "float-input",
+      "negative"
+    ],
+    "description": "Negative float truncates toward zero: -2.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":-2.5}"
+    }
+  },
+  {
+    "name": "float-exponent",
+    "tags": [
+      "float-input"
+    ],
+    "description": "JSON 1e2 decodes to float 100.0.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":1e2}"
+    }
+  },
+  {
+    "name": "float-whole",
+    "tags": [
+      "float-input"
+    ],
+    "description": "3.0 decodes to float.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3.0}"
+    }
+  },
+  {
+    "name": "bool-true",
+    "tags": [
+      "bool-null-array"
+    ],
+    "description": "intval(true) is 1.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":true}"
+    }
+  },
+  {
+    "name": "bool-false",
+    "tags": [
+      "bool-null-array"
+    ],
+    "description": "intval(false) is 0.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":false}"
+    }
+  },
+  {
+    "name": "null-value",
+    "tags": [
+      "bool-null-array"
+    ],
+    "description": "Key present with null: array_key_exists is true, intval(null) is 0, no exception.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":null}"
+    }
+  },
+  {
+    "name": "array-empty",
+    "tags": [
+      "bool-null-array"
+    ],
+    "description": "intval([]) is 0.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":[]}"
+    }
+  },
+  {
+    "name": "array-two",
+    "tags": [
+      "bool-null-array"
+    ],
+    "description": "intval of a non-empty array is 1.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":[5,6]}"
+    }
+  },
+  {
+    "name": "object-value",
+    "tags": [
+      "bool-null-array"
+    ],
+    "description": "Nested object decodes to an array: intval is 1.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":{\"a\":7}}"
+    }
+  },
+  {
+    "name": "overflow-int-max",
+    "tags": [
+      "overflow"
+    ],
+    "description": "PHP_INT_MAX: items_count is int, total is a huge float in exponent form.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":9223372036854775807}"
+    }
+  },
+  {
+    "name": "overflow-int-min",
+    "tags": [
+      "overflow",
+      "negative"
+    ],
+    "description": "PHP_INT_MIN.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":-9223372036854775808}"
+    }
+  },
+  {
+    "name": "overflow-int-max-plus-1",
+    "tags": [
+      "overflow",
+      "php85-risk"
+    ],
+    "description": "Decodes to a float above PHP_INT_MAX; out-of-range float->int (changed in PHP 8.5).",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":9223372036854775808}"
+    }
+  },
+  {
+    "name": "overflow-1e20-float",
+    "tags": [
+      "overflow",
+      "float-input",
+      "php85-risk"
+    ],
+    "description": "Float 1e20 is out of int range (changed in PHP 8.5).",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":1e20}"
+    }
+  },
+  {
+    "name": "overflow-big-literal",
+    "tags": [
+      "overflow",
+      "php85-risk"
+    ],
+    "description": "Integer literal too big for int: json_decode makes a float.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":99999999999999999999}"
+    }
+  },
+  {
+    "name": "overflow-string-1e20",
+    "tags": [
+      "overflow",
+      "string-numeric",
+      "php85-risk"
+    ],
+    "description": "Exponent string beyond int range.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"1e20\"}"
+    }
+  },
+  {
+    "name": "overflow-string-huge",
+    "tags": [
+      "overflow",
+      "string-numeric"
+    ],
+    "description": "Digit string beyond int range: intval saturates.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":\"99999999999999999999\"}"
+    }
+  },
+  {
+    "name": "large-1e15",
+    "tags": [
+      "overflow",
+      "php85-risk"
+    ],
+    "description": "Total 8.99e15: round() at the edge of double precision (PHP 8.4 rewrote round), exponent form.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":1000000000000000}"
+    }
+  },
+  {
+    "name": "large-123456789",
+    "tags": [
+      "valid",
+      "php85-risk"
+    ],
+    "description": "Total with float noise in the cents: PHP round() semantics.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":123456789}"
+    }
+  },
+  {
+    "name": "round-noise-3333",
+    "tags": [
+      "valid",
+      "php85-risk"
+    ],
+    "description": "8.99*3333 = 29963.67 with binary noise: round() result.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3333}"
+    }
+  }
+]

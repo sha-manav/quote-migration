@@ -1,0 +1,451 @@
+{
+  "case": "metrics-final",
+  "tags": [
+    "service"
+  ],
+  "recorded_from": "php",
+  "observation": {
+    "metrics": [
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            -1
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            -2
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            -3
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            -5
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            -9223372036854775808
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          2
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            0
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          10
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            1000000000000000
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            1000
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            100
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          2
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            10
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            123456789
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            12
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            1
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          5
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            2
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          10
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            3333
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            3
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          11
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            4
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          2
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            5
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          2
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            6
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            7766279631452241920
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          2
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            7
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          1
+        ]
+      },
+      {
+        "attributes": {
+          "number_of_items": [
+            "int",
+            9223372036854775807
+          ]
+        },
+        "description": "number of quotes calculated",
+        "monotonic": true,
+        "name": "quotes",
+        "scope": "quotes",
+        "service.name": "quote",
+        "temporality": "AGGREGATION_TEMPORALITY_CUMULATIVE",
+        "type": "sum",
+        "unit": "quotes",
+        "value": [
+          "int",
+          3
+        ]
+      }
+    ]
+  }
+}

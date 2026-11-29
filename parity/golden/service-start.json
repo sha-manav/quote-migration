@@ -1,0 +1,12 @@
+{
+  "case": "service-start",
+  "tags": [
+    "service"
+  ],
+  "recorded_from": "php",
+  "observation": {
+    "stdout": [
+      "Listening on: 0.0.0.0:{PORT}"
+    ]
+  }
+}

@@ -1,0 +1,483 @@
+[
+  {
+    "name": "missing-empty-object",
+    "tags": [
+      "missing-field"
+    ],
+    "description": "No numberOfItems: InvalidArgumentException recorded as an exception event, body 0.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{}"
+    }
+  },
+  {
+    "name": "missing-wrong-case",
+    "tags": [
+      "missing-field"
+    ],
+    "description": "Key lookup is case-sensitive.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberofitems\":3}"
+    }
+  },
+  {
+    "name": "missing-other-field",
+    "tags": [
+      "missing-field"
+    ],
+    "description": "Different key.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"items\":3}"
+    }
+  },
+  {
+    "name": "invalid-json-unquoted",
+    "tags": [
+      "invalid-json"
+    ],
+    "description": "json_decode fails, parsed body is null: TypeError swallowed by return-in-finally, no exception event.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{numberOfItems:3}"
+    }
+  },
+  {
+    "name": "invalid-json-truncated",
+    "tags": [
+      "invalid-json"
+    ],
+    "description": "Truncated JSON.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3"
+    }
+  },
+  {
+    "name": "invalid-json-text",
+    "tags": [
+      "invalid-json"
+    ],
+    "description": "Plain text sent as JSON.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "not json at all"
+    }
+  },
+  {
+    "name": "invalid-json-trailing-comma",
+    "tags": [
+      "invalid-json"
+    ],
+    "description": "Trailing comma is invalid JSON.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3,}"
+    }
+  },
+  {
+    "name": "non-object-number",
+    "tags": [
+      "non-object-json"
+    ],
+    "description": "Top-level number: Slim rejects a non-array parse result.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "3"
+    }
+  },
+  {
+    "name": "non-object-string",
+    "tags": [
+      "non-object-json"
+    ],
+    "description": "Top-level string.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "\"3\""
+    }
+  },
+  {
+    "name": "non-object-null",
+    "tags": [
+      "non-object-json"
+    ],
+    "description": "Top-level null: parsed body null, TypeError swallowed.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "null"
+    }
+  },
+  {
+    "name": "non-object-true",
+    "tags": [
+      "non-object-json"
+    ],
+    "description": "Top-level boolean.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "true"
+    }
+  },
+  {
+    "name": "non-object-array",
+    "tags": [
+      "non-object-json"
+    ],
+    "description": "Top-level list: array without the key, exception event.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "[3]"
+    }
+  },
+  {
+    "name": "non-object-array-of-object",
+    "tags": [
+      "non-object-json"
+    ],
+    "description": "List holding the object.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "[{\"numberOfItems\":3}]"
+    }
+  },
+  {
+    "name": "empty-body-json",
+    "tags": [
+      "empty-body"
+    ],
+    "description": "Content-Type JSON, empty body (Content-Length: 0).",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": ""
+    }
+  },
+  {
+    "name": "empty-body-no-content-type",
+    "tags": [
+      "empty-body"
+    ],
+    "description": "No body, no Content-Type, no Content-Length.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [],
+      "body": null
+    }
+  },
+  {
+    "name": "empty-body-whitespace",
+    "tags": [
+      "empty-body",
+      "invalid-json"
+    ],
+    "description": "Whitespace-only JSON body.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ]
+      ],
+      "body": "   "
+    }
+  },
+  {
+    "name": "form-urlencoded",
+    "tags": [
+      "form-urlencoded"
+    ],
+    "description": "Form body parsed into an array of strings.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/x-www-form-urlencoded"
+        ]
+      ],
+      "body": "numberOfItems=3"
+    }
+  },
+  {
+    "name": "form-urlencoded-array",
+    "tags": [
+      "form-urlencoded",
+      "bool-null-array"
+    ],
+    "description": "Form array value: intval of an array is 1.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/x-www-form-urlencoded"
+        ]
+      ],
+      "body": "numberOfItems[]=3"
+    }
+  },
+  {
+    "name": "form-urlencoded-missing",
+    "tags": [
+      "form-urlencoded",
+      "missing-field"
+    ],
+    "description": "Form body without the key.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/x-www-form-urlencoded"
+        ]
+      ],
+      "body": "items=3"
+    }
+  },
+  {
+    "name": "form-urlencoded-text",
+    "tags": [
+      "form-urlencoded",
+      "string-numeric"
+    ],
+    "description": "Form string value.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/x-www-form-urlencoded; charset=UTF-8"
+        ]
+      ],
+      "body": "numberOfItems=3abc&x=1"
+    }
+  },
+  {
+    "name": "content-type-plus-json",
+    "tags": [
+      "content-type"
+    ],
+    "description": "+json suffix is parsed as JSON.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/vnd.api+json"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "content-type-charset",
+    "tags": [
+      "content-type"
+    ],
+    "description": "Media type parameters are ignored.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "content-type-uppercase",
+    "tags": [
+      "content-type"
+    ],
+    "description": "Upper-case media type.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "APPLICATION/JSON"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "content-type-text-plain",
+    "tags": [
+      "content-type"
+    ],
+    "description": "JSON sent as text/plain: no parser, body null.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "text/plain"
+        ]
+      ],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "content-type-missing",
+    "tags": [
+      "content-type"
+    ],
+    "description": "JSON body without Content-Type.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [],
+      "body": "{\"numberOfItems\":3}"
+    }
+  },
+  {
+    "name": "content-type-xml",
+    "tags": [
+      "content-type"
+    ],
+    "description": "XML body: Slim's XML parser returns an object.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "application/xml"
+        ]
+      ],
+      "body": "<root><numberOfItems>3</numberOfItems></root>"
+    }
+  },
+  {
+    "name": "content-type-multipart",
+    "tags": [
+      "content-type",
+      "form-urlencoded"
+    ],
+    "description": "multipart/form-data body.",
+    "request": {
+      "method": "POST",
+      "path": "/getquote",
+      "headers": [
+        [
+          "Content-Type",
+          "multipart/form-data; boundary=XyZ"
+        ]
+      ],
+      "body": "--XyZ\r\nContent-Disposition: form-data; name=\"numberOfItems\"\r\n\r\n4\r\n--XyZ--\r\n"
+    }
+  }
+]

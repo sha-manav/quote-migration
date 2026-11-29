@@ -1,0 +1,11 @@
+{
+  "case": "service-stop",
+  "tags": [
+    "service"
+  ],
+  "recorded_from": "php",
+  "observation": {
+    "exit_code_after_sigterm": 0,
+    "stdout": []
+  }
+}

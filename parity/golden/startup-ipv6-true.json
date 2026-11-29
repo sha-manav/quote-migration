@@ -1,0 +1,27 @@
+{
+  "case": "startup-ipv6-true",
+  "tags": [
+    "env-startup"
+  ],
+  "recorded_from": "php",
+  "file": "parity/cases/06-startup.json",
+  "description": "IPV6_ENABLED=true: prints the override line and binds [::] (fails where IPv6 is unavailable, as in this sandbox).",
+  "startup": {
+    "env": {
+      "IPV6_ENABLED": "true"
+    }
+  },
+  "observation": {
+    "exit_code": 255,
+    "stdout": [
+      "Overwriting Localhost IP: [::]",
+      "",
+      "Fatal error: Uncaught RuntimeException: Failed to listen on \"tcp://[::]:{PORT}\": php_network_getaddresses: getaddrinfo for :: failed: Address family for hostname not supported in /var/www/vendor/react/socket/src/TcpServer.php:188",
+      "Stack trace:",
+      "#0 /var/www/vendor/react/socket/src/SocketServer.php(65): React\\Socket\\TcpServer->__construct('tcp://[::]:{PORT}...', NULL, Array)",
+      "#1 /var/www/public/index.php(102): React\\Socket\\SocketServer->__construct('[::]:{PORT}')",
+      "#2 {main}",
+      "  thrown in /var/www/vendor/react/socket/src/TcpServer.php on line 188"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case": "startup-quote-port-empty",
+  "tags": [
+    "env-startup"
+  ],
+  "recorded_from": "php",
+  "file": "parity/cases/06-startup.json",
+  "description": "QUOTE_PORT set but empty.",
+  "startup": {
+    "env": {
+      "QUOTE_PORT": ""
+    }
+  },
+  "observation": {
+    "exit_code": 255,
+    "stdout": [
+      "",
+      "Fatal error: Uncaught InvalidArgumentException: Invalid URI \"tcp://0.0.0.0:\" given (EINVAL) in /var/www/vendor/react/socket/src/TcpServer.php:161",
+      "Stack trace:",
+      "#0 /var/www/vendor/react/socket/src/SocketServer.php(65): React\\Socket\\TcpServer->__construct('tcp://0.0.0.0:', NULL, Array)",
+      "#1 /var/www/public/index.php(102): React\\Socket\\SocketServer->__construct('0.0.0.0:')",
+      "#2 {main}",
+      "  thrown in /var/www/vendor/react/socket/src/TcpServer.php on line 161"
+    ]
+  }
+}
